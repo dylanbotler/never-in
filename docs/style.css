@@ -1,0 +1,23 @@
+@font-face{font-family:Vollkorn;src:url(fonts/vollkorn-400-normal.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Vollkorn;src:url(fonts/vollkorn-400-italic.woff2);font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Vollkorn;src:url(fonts/vollkorn-700-normal.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:"Special Elite";src:url(fonts/special-elite.woff2);font-display:swap}
+@font-face{font-family:"Reenie Beanie";src:url(fonts/reenie-beanie.woff2);font-display:swap}
+*{box-sizing:border-box}
+html{background:#fdfbf6;-webkit-text-size-adjust:100%}
+body{margin:0;color:#2f2a35;font:400 1.3rem/1.6 Vollkorn,Georgia,serif}
+.blush{position:fixed;inset:0;z-index:-1;background:linear-gradient(to top,#f4afa1 calc(var(--b,0)*140% - 40%),transparent calc(var(--b,0)*140%))}
+.door svg{display:block;width:100%;height:min(56vh,560px,78vw)}
+main,footer{width:min(33rem,100% - 3rem);margin:auto}
+h1{font-size:clamp(3.2rem,13vw,5rem);line-height:1;margin:3.2rem 0 .8rem;letter-spacing:-.02em}
+.before{font-size:1.05rem;line-height:1.5;font-style:italic;margin:0 0 3rem}
+main p{margin:0 0 1.15rem;text-wrap:pretty}
+main p.gap{margin-top:3.6rem}
+.slip,.card{background:#fff;box-shadow:0 2px 7px #2f2a3540;margin:2rem auto 2.4rem;position:relative}
+.slip{font:1.1rem/1.6 "Special Elite",monospace;padding:1.9rem 1.5rem 1.3rem;transform:rotate(-.8deg)}
+.slip::before{content:"";position:absolute;top:.6rem;left:50%;width:.85rem;height:.85rem;border-radius:50%;background:#4f7f96;box-shadow:1px 3px 3px #0004}
+.card{font:2.5rem/1 "Reenie Beanie",cursive;width:min(21rem,100%);padding:1.9rem 1.5rem 1.7rem;text-align:center;border-top:.7rem solid #4f7f96;transform:rotate(1.4deg)}
+footer{border-top:1px solid #2f2a3540;margin-top:5rem;padding:1.4rem 0 5rem;font-size:1.02rem;line-height:1.55}
+a{color:inherit;text-underline-offset:.15em}
+a:focus-visible{outline:3px solid #4f7f96;outline-offset:3px}
+@media print{.blush{display:none}.slip,.card{box-shadow:none;border:1px solid #999}body{font-size:12pt}}
