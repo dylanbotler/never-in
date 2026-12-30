@@ -4,7 +4,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 door = (root / 'make/door.svg').read_text()
 # How red the page is by the time you reach each paragraph. In between, it's in between.
 blush = {'Paul dealt.': 0, 'They played four': .12, '"They must have': .3, 'Tess had a card': .45, '"Oh, Paul,"': .6,
-         'He went red.': 1, 'She was as red': 1, 'At the next table': 1, 'In the morning': 0}
+         'He went red.': 1, 'At the next table': 1, 'In the morning': 0}
 gaps = ('At whist they', 'In the morning')
 
 def curl(t):
@@ -24,7 +24,7 @@ for p in paras:
     m = re.fullmatch(r'(.*) \*(.*)\*', t)
     if m: out += [f'<p{a}>{curl(m[1])}</p>', f'<p class="card">{curl(m[2])}</p>']
     else: out.append(f'<p{a}>{curl(t)}</p>')
-assert used == set(blush) - {'She was as red'}, set(blush) - used
+assert used == set(blush), set(blush) - used
 
 about = 'A short story about a man who has been careful for forty years.'
 page = f'''<!doctype html>
